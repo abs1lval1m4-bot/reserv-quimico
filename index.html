@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IHM - Monitoramento de Tanque</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen font-sans text-white">
+
+    <div class="bg-gray-800 p-8 rounded-2xl shadow-2xl border border-gray-700 w-full max-w-lg relative overflow-hidden">
+        
+        <header class="text-center mb-6">
+            <h1 class="text-xl font-bold tracking-wider text-gray-400 uppercase">Monitoramento de Tanque</h1>
+            <p class="text-xs text-gray-500 mt-1">Setor de Mistura - Indústria de Fertilizantes</p>
+        </header>
+
+        <div id="alerta-critico" class="hidden bg-red-600/20 border border-red-500 text-red-400 p-3 rounded-lg text-center font-bold text-sm mb-6 animate-pulse">
+            ⚠️ RISCO DE TRANSBORDAMENTO!
+        </div>
+
+        <div class="text-center mb-6">
+            <span class="text-sm text-gray-400 block mb-1">Volume Atual</span>
+            <div class="text-5xl font-extrabold tracking-tight text-blue-400">
+                <span id="volume-display">0</span> <span class="text-2xl font-medium text-gray-500">L</span>
+            </div>
+        </div>
+
+        <div class="w-full bg-gray-700 h-8 rounded-full overflow-hidden p-1 mb-8 border border-gray-600">
+            <div id="barra-progresso" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <button id="btn-adicionar" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100">
+                Adicionar 200L
+            </button>
+            <button id="btn-esvaziar" class="bg-gray-600 hover:bg-gray-500 active:scale-95 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all cursor-pointer">
+                Esvaziar (Limpeza)
+            </button>
+        </div>
+
+        <footer class="mt-6 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
+            Capacidade Máxima Permitida: 1000L
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
